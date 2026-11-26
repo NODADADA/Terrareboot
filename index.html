@@ -410,7 +410,7 @@
     max-width: none;
     filter: drop-shadow(0 0 40px rgba(0,0,0,.6));
   }
-  /* 두 장(지휘관 여/남)을 겹쳐서: 먼저 적은 그림이 왼쪽·앞, 두 번째가 오른쪽·뒤. 몸이 살짝 교차할 만큼 겹침,
+  /* 두 장(지휘관 남/여)을 겹쳐서: 먼저 적은 그림이 왼쪽, 두 번째가 오른쪽. 처음 앞에 설 그림은 데이터의 front(기본 0). 몸이 살짝 교차할 만큼 겹침,
      한 장일 때와 같은 자리를 중심으로. 그림자는 그림마다 따로 줘서 앞사람 윤곽이 뒷사람 위에서 구분되게 */
   .char-art.is-pair{
     --overlap: .7;
@@ -1507,8 +1507,8 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
-<script src="Character/characters.js?v=20261103c"></script>
-<script src="World/world.js?v=20261126"></script>
+<script src="Character/characters.js?v=20261126"></script>
+<script src="World/world.js?v=20261126b"></script>
 <script src="Play/play.js?v=20261028"></script>
 <script>
   // 가로로 넘치는 줄(모바일의 캐릭터 로스터·하단 목차)에서 선택된 항목이 가운데 오도록 스크롤
@@ -1522,8 +1522,8 @@
   // 썸네일(300x450)은 두 벌: 하단 캐릭터 토글 = img/roster/, 전투 역할 원형 얼굴 = img/thumb/
   // c.roster / c.thumb 가 있으면 그 파일, 없으면 첫 그림과 같은 이름. 그림이 없으면 이름 첫 글자
   // 파일을 바꾸면 해당 값을 갱신 (브라우저 캐시 무효화)
-  const ROSTER_V = '20261103c';
-  const THUMB_V = '20261103c';
+  const ROSTER_V = '20261126';
+  const THUMB_V = '20261126';
   const sideImage = (c, dir) => {
     if (c[dir]) return c[dir]; // dir 이 곧 항목 이름 (roster / thumb)
     const src = charImages(c)[0];
@@ -1596,7 +1596,7 @@
         pair.className = 'char-art is-pair';
         images.forEach((src, k) => {
           const img = art.cloneNode();
-          img.className = k === 0 ? 'is-front' : '';
+          img.className = k === (c.front || 0) ? 'is-front' : '';
           img.dataset.src = src;
           img.alt = c.name;
           pair.appendChild(img);

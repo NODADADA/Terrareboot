@@ -26,7 +26,7 @@ window.CHARACTERS = [
     name: '지휘관', nameEn: 'Commander',
     codename: '', codenameEn: '',
     faction: '리부트', role: '지휘관',
-    image: ['Character/img/Commander_W.webp', 'Character/img/Commander_M.webp'], // 여(앞) · 남(뒤)
+    image: ['Character/img/Commander_M.webp?v=20261126', 'Character/img/Commander_W.webp?v=20261126'], front: 1, // 남(왼쪽) · 여(오른쪽, 처음에 앞)
     roster: 'Character/img/roster/commander.webp',
     thumb: 'Character/img/thumb/commander.webp', facePos: '0% 57%',
     quote: '',
