@@ -37,7 +37,7 @@ window.WORLD = [
     group: 'HISTORY', label: '귀환',
     kicker: 'HISTORY 03 · 귀환',
     title: '오만한 정원사들', titleEn: '',
-    image: 'World/img/Story_03.jpg',
+    image: 'World/img/Story_03.jpg?v=20261126',
     accent: '#D9B26E', // 정원사(이레이안)의 금빛
     desc: [
       '2099년, 마침내 그들은 고향 지구 궤도에 도착했다. 그러나 그들의 눈에 비친 지구는 그리운 고향이 아니었다. 자신들이 버린 실패한 유전자의 후손들이 여전히 번식하며, 간신히 회복되어 가던 행성을 다시 좀먹고 있는 오염된 배양토로 보였을 뿐이다.',

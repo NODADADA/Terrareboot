@@ -181,6 +181,8 @@
      visibility 는 페이드 시간(Swiper가 넣는 transition-duration) 동안 보이는 상태를 유지하다가 끝나면 숨겨짐 */
   .swiper-fade > .swiper-wrapper > .swiper-slide{ transition-property: opacity, visibility; }
   .swiper-fade > .swiper-wrapper > .swiper-slide:not(.swiper-slide-active){ visibility: hidden; }
+  /* 메뉴(세로) 슬라이드: 출발은 빠르게, 도착은 천천히 감속 */
+  .stage > .swiper > .swiper-wrapper{ transition-timing-function: cubic-bezier(.65, 0, .25, 1); }
 
   /* 공통 슬라이드 배경 (그라디언트로 대체 — 나중에 이미지/영상 넣으면 됨) */
   .slide-bg{
@@ -623,7 +625,6 @@
     /* 이 줄 위에서는 가로 스크롤만 — 손가락이 조금 비스듬히 움직여도 메뉴 전환에 뺏기지 않게 (HTML의 swiper-no-swiping 과 함께) */
     .char-roster, .world-index{ touch-action: pan-x; overscroll-behavior-x: contain; }
     .char-roster::-webkit-scrollbar{ display: none; }
-    body[data-section="character"] .scroll-hint{ opacity: 0; }
   }
 
   /* ---------- 세계관 (가로 슬라이드, 데이터: World/world.js) ---------- */
@@ -782,7 +783,6 @@
   .world-tab.is-active{ color: var(--ink); font-weight: 700; }
   .world-tab.is-active::after{ width: calc(100% - 20px); left: 10px; height: 2px; }
 
-  body[data-section="world"] .scroll-hint{ opacity: 0; }
 
   @media (max-width: 720px){
     .world-slide.has-image .world-bg::after{
@@ -924,7 +924,6 @@
   .play-slide.swiper-slide-active .play-info > *:nth-child(4){ transition-delay: .45s; }
   .play-slide.swiper-slide-active .play-info > *:nth-child(5){ transition-delay: .55s; }
   .play-slide.swiper-slide-active .play-info > *:nth-child(6){ transition-delay: .65s; }
-  body[data-section="play"] .scroll-hint{ opacity: 0; }
 
   /* 홀로그램 패널 공통: 유리판 + 모서리 깎기 */
   .holo{
@@ -1276,7 +1275,6 @@
   @media (min-width: 721px) and (max-height: 820px){
     .char-info{ width: min(540px, 44vw); max-height: calc(100% - 380px); }
     .world-info{ width: min(680px, 54vw); max-height: calc(100% - 250px); }
-    body[data-section="about"] .scroll-hint{ opacity: 0; }
   }
 
   /* 캐릭터·세계관 좌우 이동 버튼 (< >) */
@@ -1330,6 +1328,7 @@
     align-items: center;
     gap: 8px;
     pointer-events: none;
+    transition: opacity .4s ease;
   }
   .scroll-hint .line{
     width: 1px;
@@ -1342,8 +1341,9 @@
     50%{ opacity: 1; transform: translateY(6px); }
   }
 
-  /* 마지막 슬라이드에서 스크롤 힌트 숨김 */
-  body.at-last .scroll-hint{ opacity: 0; }
+  /* 스크롤 힌트는 첫 화면(메인)에서만 — 한 번 넘겨 본 뒤엔 조작법을 알고 있으므로 다른 메뉴에선 숨김
+     (레퍼런스 사이트도 조작 안내 없이 상단 메뉴의 현재 위치 표시만 사용) */
+  body[data-section]:not([data-section="main"]) .scroll-hint{ opacity: 0; }
 
   @media (max-width: 720px){
     .gnb{ padding: 14px 16px 30px; flex-direction: column; gap: 10px; }
@@ -1508,7 +1508,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
 <script src="Character/characters.js?v=20261103c"></script>
-<script src="World/world.js?v=20261027"></script>
+<script src="World/world.js?v=20261126"></script>
 <script src="Play/play.js?v=20261028"></script>
 <script>
   // 가로로 넘치는 줄(모바일의 캐릭터 로스터·하단 목차)에서 선택된 항목이 가운데 오도록 스크롤
@@ -2201,11 +2201,10 @@
     if (s.activeIndex !== 0) s.slideTo(0, 0);
     document.getElementById(BARS[key]).scrollTo({ left: 0, behavior: 'instant' });
   }
+  // 메뉴 전환: 레퍼런스(몬길: 스타 다이브)처럼 화면이 위아래로 밀려 넘어가는 슬라이드 — 휠·스와이프에 대한 조작 피드백
   const swiper = new Swiper('.stage > .swiper', {
     direction: 'vertical',
-    effect: 'fade',
-    fadeEffect: { crossFade: true },
-    speed: 900,
+    speed: 800,
     mousewheel: {
       sensitivity: 1,
       thresholdDelta: 30,
