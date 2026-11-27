@@ -438,6 +438,16 @@
     filter: drop-shadow(0 0 30px rgba(0,0,0,.65));
   }
   .char-art.is-pair img + img{ margin-left: calc(var(--art-w) * -1 * var(--overlap)); }
+  /* iOS Safari: 큰 그림에 blur·drop-shadow 필터를 전환(transition)하면 GPU 한도를 넘어 마젠타색으로 깨짐.
+     터치 기기에서는 필터를 쓰지 않고, 뒷사람은 투명도로 어둡게(배경이 어두움) — 움직임은 transform·opacity만 */
+  @media (hover: none), (max-width: 720px){
+    .char-art.is-pair img{
+      filter: none;
+      opacity: .45;
+      transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .7s ease;
+    }
+    .char-art.is-pair img.is-front{ filter: none; opacity: 1; }
+  }
   .char-info{
     position: absolute;
     left: max(40px, 8vw);
